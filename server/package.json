@@ -1,0 +1,18 @@
+{
+  "name": "my-express-app",
+  "author": {
+    "name": "Your Name",
+    "email": ""
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "build": ""
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  }
+}

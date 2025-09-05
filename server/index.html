@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      #mainDiv {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      #mainDiv div {
+        border: 1px solid black;
+        padding: 10px;
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+    <h1>Hello SHivansh</h1>
+    <div id="mainDiv"></div>
+
+    <form action="">
+      <input type="text" id="name" placeholder="Enter first name" />
+      <input type="text" id="email" placeholder="Enter email" />
+      <input type="text" id="last" placeholder="Enter last name" />
+      <button>Submit</button>
+    </form>
+  </body>
+  <script>
+    let button = document.querySelector("button");
+    const firstName = document.getElementById("name");
+
+    button.onclick = (e) => {
+      e.preventDefault();
+      console.log("button clicked");
+
+      let obj = {
+        first_name: firstName.value,
+        email: document.getElementById("email").value,
+        last_name: document.getElementById("last").value,
+      };
+
+      console.log(obj);
+
+      fetch("http://localhost:3000", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(obj),
+      }).then((res) => {
+        console.log("response received");
+        res.json().then((data) => {
+          console.log(data);
+          let id = data[data.length - 1].id;
+
+          fetch(`http://localhost:3000/users/${id}`) ////////// IT RETURNS PROMISE        async in nature
+          .then((res) => res.json())
+          .then((data) => {
+            console.log(data, " this is data");
+            let div = document.createElement("div");
+            div.innerHTML = `<h1>${data.email}</h1>
+                     <h2>${data.first_name}</h2>
+                     <h3>${data.last_name}</h3>`;
+            mainDiv.append(div); // jodna
+          });
+        });
+      });
+    };
+
+    //  const submit = (e) => {
+    //    e.preventDefault();
+    //  console.log("form submitted");
+    //}
+
+    let mainDiv = document.getElementById("mainDiv");
+
+    let data = [];
+
+    fetch("http://localhost:3000") ////////// IT RETURNS PROMISE        async in nature
+      .then((res) => res.json())
+      .then((data) => {
+        data = data.data;
+        console.log(data, " this is data");
+        data.forEach((item) => {
+          let div = document.createElement("div");
+          div.innerHTML = `<h1>${item.email}</h1>
+                     <h2>${item.first_name}</h2>
+                     <h3>${item.last_name}</h3>`;
+          mainDiv.append(div); // jodna
+        });
+      });
+    console.log(data, " this is data outside"); // empty array
+
+    // asynchronous programming  |||||||||||||  synchronous programming
+  </script>
+</html>
